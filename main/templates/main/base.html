@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -5,20 +6,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}Омская крепость{% endblock %}</title>
     <style>
+         * {
+            box-sizing: border-box;
+        }
         body {
             font-family: 'Georgia', serif;
             margin: 0;
             padding: 0;
-            background-color: #f5f5f5;
+            background-color: #EFECE6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+
         }
         header {
-            background-color: #2c3e50;
-            color: white;
-            padding: 20px;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url("{% static 'main/images/river.jpg' %}");
+            background-size: cover;
+            background-position: center;
+            padding: 80px 20px;
             text-align: center;
+            color: #F2EDE4;
+            font-size: 28px;
         }
-        nav {
-            background-color: #34495e;
+        nav { /* меню с кнопками */
+            background-color: #222E26;
             padding: 10px;
             text-align: center;
         }
@@ -30,38 +41,81 @@
             display: inline-block;
         }
         nav a:hover {
-            background-color: #4a6278;
+            background-color: #384A3E;
             border-radius: 5px;
         }
-        .container {
+        .container { /* белый лист по центру для основного текста */
             max-width: 1000px;
+            width: 100%;
             margin: 30px auto;
             padding: 20px;
-            background-color: white;
+            background-color: #FAF8F5;
             box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            flex: 1 0 auto;
         }
-        h1 {
-            color: #2c3e50;
-            border-bottom: 2px solid #3498db;
-            padding-bottom: 10px;
+        .container h1 {
+            border-bottom: 2px solid #9C7A3C;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
         }
-        .content {
+        p {
+          color: #3D352E;
+          font-size: 22px;
+        }
+        .content { /* блок с основным текстом */
             line-height: 1.8;
             font-size: 16px;
+        }
+        .content img {
+            max-width: 100%;
+            height: auto;
         }
         footer {
             text-align: center;
             padding: 20px;
-            background-color: #2c3e50;
-            color: white;
-            margin-top: 50px;
+            background-color: #222E26;
+            margin-top: auto;
+            flex-shrink: 0;
+        }
+        @media (max-width: 768px) {
+           header h1 {
+               font-size: 24px;
+           }
+
+           nav {
+               flex-direction: column;
+               padding: 10px 15px;
+           }
+
+           nav a {
+               display: block;
+               width: 100%;
+               text-align: center;
+               background-color: #2E3D33;
+               padding: 12px;
+           }
+
+           .container {
+               margin: 15px 10px;
+               width: calc(100% - 20px);
+               padding: 15px;
+           }
+
+            .container h1 {
+                font-size: 22px;
+            }
+
+            .content {
+                font-size: 15px;
+                line-height: 1.6;
+            }
         }
     </style>
 </head>
 <body>
     <header>
         <h1>Омская крепость</h1>
-        <p>Влияние на исследование Сибири</p>
+        <p style="color:#F2EDE4; font-size: 24px;">Влияние на исследование Сибири</p>
     </header>
 
     <nav>
@@ -70,14 +124,14 @@
         <a href="{% url 'architecture' %}">Архитектура</a>
         <a href="{% url 'functions' %}">Функции форпоста</a>
         <a href="{% url 'influence' %}">Влияние на освоение</a>
-    <nav>
+    </nav>
 
     <div class="container">
         {% block content %}
         {% endblock %}
     </div>
     <footer>
-        <p>&copy; 2026 Проект: Омская крепость и исследование Сибири</p>
+        <p style="color:#F2EDE4;">&copy; 2026 Проект: Омская крепость и исследование Сибири</p>
     </footer>
-  </body>
+</body>
 </html>
